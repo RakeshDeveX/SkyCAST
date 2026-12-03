@@ -204,7 +204,7 @@ export function SearchBar({ onSelectCity }: SearchBarProps) {
           aria-activedescendant={
             highlightedIndex >= 0 ? `${listboxId}-opt-${highlightedIndex}` : undefined
           }
-          className="min-h-[42px] w-full rounded-2xl bg-slate-900/60 pl-10 pr-10 text-base font-light tracking-wide text-white shadow-md placeholder:text-slate-300/50 backdrop-blur-xl transition-all duration-200 focus:bg-slate-900/80 focus:outline-none focus:ring-2 focus:ring-sky-400/30"
+          className="min-h-[42px] w-full rounded-2xl bg-slate-900/75 pl-10 pr-10 text-base font-light tracking-wide text-white shadow-md placeholder:text-slate-300/50 transition-all duration-200 focus:bg-slate-900/90 focus:outline-none focus:ring-2 focus:ring-sky-400/30 sm:bg-slate-900/60 sm:backdrop-blur-md"
         />
 
         {searching ? (
@@ -241,7 +241,7 @@ export function SearchBar({ onSelectCity }: SearchBarProps) {
           id={listboxId}
           role="listbox"
           aria-label={showQuickPicks ? 'Featured cities' : 'City suggestions'}
-          className="animate-fade-in absolute left-0 right-0 top-[calc(100%+8px)] z-50 max-h-80 overflow-y-auto rounded-[22px] border border-sky-300/[0.14] bg-[#071126]/95 p-1.5 shadow-2xl backdrop-blur-2xl"
+          className="animate-fade-in absolute left-0 right-0 top-[calc(100%+8px)] z-50 max-h-80 overflow-y-auto rounded-[22px] border border-sky-300/[0.14] bg-[#071126]/98 p-1.5 shadow-2xl sm:bg-[#071126]/95 sm:backdrop-blur-md"
         >
           {showQuickPicks ? (
             <>

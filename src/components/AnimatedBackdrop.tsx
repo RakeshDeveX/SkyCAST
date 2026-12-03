@@ -42,43 +42,46 @@ export function AnimatedBackdrop({ theme }: AnimatedBackdropProps) {
   return (
     <div
       aria-hidden="true"
-      className="animate-color-slide motion-reduce:animate-none pointer-events-none fixed inset-0 -z-10 overflow-hidden transition-all duration-1000"
+      className="pointer-events-none fixed inset-0 -z-10 overflow-hidden transition-colors duration-1000"
       style={{
         backgroundImage: theme.gradientStyle,
-        backgroundSize: '240% 240%',
       }}
     >
-      {/* Sweeping dark atmospheric shadow clouds moving across lit navy backdrop */}
+      {/* Sweeping dark atmospheric shadow clouds (feathered radial gradients, no heavy CSS blur passes) */}
       <div
-        className="animate-shadow-drift motion-reduce:animate-none absolute -left-36 top-[-16%] h-[72vh] w-[82vw] rounded-full blur-[80px]"
+        className="sm:animate-shadow-drift motion-reduce:animate-none absolute -left-36 top-[-16%] h-[72vh] w-[82vw] rounded-full opacity-80"
         style={{
           background:
-            'radial-gradient(circle, rgba(0, 2, 10, 0.85) 0%, rgba(2, 8, 24, 0.62) 52%, transparent 76%)',
+            'radial-gradient(circle, rgba(0, 2, 10, 0.82) 0%, rgba(2, 8, 24, 0.5) 45%, transparent 72%)',
         }}
       />
       <div
-        className="animate-shadow-drift-reverse motion-reduce:animate-none absolute -right-36 bottom-[-18%] h-[74vh] w-[84vw] rounded-full blur-[90px]"
+        className="sm:animate-shadow-drift-reverse motion-reduce:animate-none absolute -right-36 bottom-[-18%] h-[74vh] w-[84vw] rounded-full opacity-80"
         style={{
           background:
-            'radial-gradient(circle, rgba(0, 2, 10, 0.88) 0%, rgba(2, 8, 24, 0.65) 52%, transparent 76%)',
+            'radial-gradient(circle, rgba(0, 2, 10, 0.85) 0%, rgba(2, 8, 24, 0.52) 45%, transparent 72%)',
         }}
       />
       <div
-        className="animate-pulse-soft motion-reduce:animate-none absolute left-[18%] top-[20%] h-[58vh] w-[62vw] rounded-full blur-[100px]"
+        className="motion-reduce:animate-none hidden sm:animate-pulse-soft sm:block absolute left-[18%] top-[20%] h-[58vh] w-[62vw] rounded-full"
         style={{
           background:
-            'radial-gradient(circle, rgba(0, 2, 10, 0.72) 0%, rgba(4, 12, 32, 0.35) 58%, transparent 78%)',
+            'radial-gradient(circle, rgba(0, 2, 10, 0.68) 0%, rgba(4, 12, 32, 0.3) 50%, transparent 74%)',
         }}
       />
 
       {/* Ambient colored light orbs contrasting against the drifting shadows */}
       <div
-        className="animate-orb-drift motion-reduce:animate-none absolute -left-20 -top-24 h-[500px] w-[500px] rounded-full blur-3xl transition-colors duration-1000"
-        style={{ backgroundColor: theme.orbPrimary }}
+        className="sm:animate-orb-drift motion-reduce:animate-none absolute -left-20 -top-24 h-[460px] w-[460px] rounded-full opacity-85 transition-colors duration-1000"
+        style={{
+          background: `radial-gradient(circle, ${theme.orbPrimary} 0%, transparent 70%)`,
+        }}
       />
       <div
-        className="animate-orb-drift-reverse motion-reduce:animate-none absolute -bottom-28 -right-20 h-[540px] w-[540px] rounded-full blur-3xl transition-colors duration-1000"
-        style={{ backgroundColor: theme.orbSecondary }}
+        className="sm:animate-orb-drift-reverse motion-reduce:animate-none hidden sm:block absolute -bottom-28 -right-20 h-[500px] w-[500px] rounded-full opacity-85 transition-colors duration-1000"
+        style={{
+          background: `radial-gradient(circle, ${theme.orbSecondary} 0%, transparent 70%)`,
+        }}
       />
 
       {/* Soft twilight horizon depth */}
@@ -93,16 +96,18 @@ export function AnimatedBackdrop({ theme }: AnimatedBackdropProps) {
       {theme.effect === 'stars' && (
         <>
           <div
-            className="animate-pulse-soft motion-reduce:animate-none absolute right-[12%] top-[9%] h-44 w-44 rounded-full blur-3xl"
+            className="hidden sm:block sm:animate-pulse-soft motion-reduce:animate-none absolute right-[12%] top-[9%] h-44 w-44 rounded-full"
             style={{
               background:
                 'radial-gradient(circle, rgba(199,210,254,0.14) 0%, rgba(99,102,241,0.04) 55%, transparent 75%)',
             }}
           />
-          {particles.slice(0, 32).map((p) => (
+          {particles.slice(0, 32).map((p, idx) => (
             <span
               key={p.id}
-              className="animate-pulse-soft motion-reduce:animate-none absolute rounded-full bg-sky-100"
+              className={`animate-pulse-soft motion-reduce:animate-none absolute rounded-full bg-sky-100 ${
+                idx >= 16 ? 'hidden sm:block' : ''
+              }`}
               style={{
                 left: p.left,
                 top: p.top,
@@ -111,7 +116,6 @@ export function AnimatedBackdrop({ theme }: AnimatedBackdropProps) {
                 opacity: p.opacity,
                 animationDelay: p.delay,
                 animationDuration: p.duration,
-                boxShadow: p.size >= 3 ? '0 0 8px rgba(224, 242, 254, 0.75)' : undefined,
               }}
             />
           ))}
@@ -121,10 +125,12 @@ export function AnimatedBackdrop({ theme }: AnimatedBackdropProps) {
       {/* Rain & Storm animation */}
       {(theme.effect === 'rain' || theme.effect === 'storm') && (
         <>
-          {particles.map((p) => (
+          {particles.map((p, idx) => (
             <span
               key={p.id}
-              className="animate-rain-fall motion-reduce:hidden absolute -top-20 bg-gradient-to-b from-transparent via-sky-200/45 to-sky-100/10"
+              className={`animate-rain-fall motion-reduce:hidden absolute -top-20 bg-gradient-to-b from-transparent via-sky-200/45 to-sky-100/10 ${
+                idx >= 18 ? 'hidden sm:block' : ''
+              }`}
               style={{
                 left: p.left,
                 width: p.id % 4 === 0 ? '1.5px' : '1px',
@@ -134,10 +140,12 @@ export function AnimatedBackdrop({ theme }: AnimatedBackdropProps) {
               }}
             />
           ))}
-          {ripples.map((r) => (
+          {ripples.map((r, idx) => (
             <span
               key={r.id}
-              className="animate-rain-ripple motion-reduce:hidden absolute h-3 w-12 rounded-full border border-sky-200/25"
+              className={`animate-rain-ripple motion-reduce:hidden absolute h-3 w-12 rounded-full border border-sky-200/25 ${
+                idx >= 4 ? 'hidden sm:block' : ''
+              }`}
               style={{
                 left: r.left,
                 bottom: r.bottom,
@@ -155,22 +163,23 @@ export function AnimatedBackdrop({ theme }: AnimatedBackdropProps) {
       {theme.effect === 'snow' && (
         <>
           <div
-            className="animate-pulse-soft motion-reduce:animate-none absolute inset-x-0 top-0 h-56 blur-3xl"
+            className="hidden sm:block sm:animate-pulse-soft motion-reduce:animate-none absolute inset-x-0 top-0 h-56"
             style={{
               background:
                 'radial-gradient(ellipse at top, rgba(186,230,253,0.10) 0%, transparent 70%)',
             }}
           />
-          {particles.map((p) => (
+          {particles.map((p, idx) => (
             <span
               key={p.id}
-              className="animate-snow-fall motion-reduce:hidden absolute -top-8 rounded-full bg-sky-50/75"
+              className={`animate-snow-fall motion-reduce:hidden absolute -top-8 rounded-full bg-sky-50/75 ${
+                idx >= 18 ? 'hidden sm:block' : ''
+              }`}
               style={{
                 left: p.left,
                 width: `${p.size + 2}px`,
                 height: `${p.size + 2}px`,
-                filter: p.id % 3 === 0 ? 'blur(1px)' : 'blur(0.2px)',
-                boxShadow: p.id % 4 === 0 ? '0 0 10px rgba(224,242,254,0.55)' : undefined,
+                opacity: p.opacity,
                 animationDelay: p.delay,
                 animationDuration: p.duration,
               }}
@@ -183,28 +192,29 @@ export function AnimatedBackdrop({ theme }: AnimatedBackdropProps) {
       {theme.effect === 'summer' && (
         <>
           <div
-            className="animate-summer-shimmer motion-reduce:animate-none absolute right-[4%] top-[2%] h-96 w-96 rounded-full blur-3xl"
+            className="sm:animate-summer-shimmer motion-reduce:animate-none absolute right-[4%] top-[2%] h-80 w-80 sm:h-96 sm:w-96 rounded-full"
             style={{
               background:
-                'radial-gradient(circle, rgba(251,191,36,0.22) 0%, rgba(245,158,11,0.09) 45%, transparent 72%)',
+                'radial-gradient(circle, rgba(251,191,36,0.20) 0%, rgba(245,158,11,0.08) 42%, transparent 70%)',
             }}
           />
           <div
-            className="animate-spin-ultra-slow motion-reduce:animate-none absolute right-[7%] top-[6%] h-64 w-64 rounded-full border border-amber-300/10"
+            className="hidden sm:block sm:animate-spin-ultra-slow motion-reduce:animate-none absolute right-[7%] top-[6%] h-64 w-64 rounded-full border border-amber-300/10"
             style={{
               background:
                 'conic-gradient(from 0deg, transparent 0deg, rgba(251,191,36,0.06) 25deg, transparent 55deg, rgba(251,191,36,0.05) 120deg, transparent 155deg, rgba(251,191,36,0.06) 240deg, transparent 285deg)',
             }}
           />
-          {particles.slice(0, 26).map((p) => (
+          {particles.slice(0, 26).map((p, idx) => (
             <span
               key={p.id}
-              className="animate-summer-rise motion-reduce:hidden absolute bottom-0 rounded-full bg-amber-200/55"
+              className={`animate-summer-rise motion-reduce:hidden absolute bottom-0 rounded-full bg-amber-200/55 ${
+                idx >= 12 ? 'hidden sm:block' : ''
+              }`}
               style={{
                 left: p.left,
                 width: `${p.size + 1}px`,
                 height: `${p.size + 1}px`,
-                boxShadow: '0 0 10px rgba(251, 191, 36, 0.5)',
                 animationDelay: p.delay,
                 animationDuration: p.duration,
               }}
@@ -216,8 +226,20 @@ export function AnimatedBackdrop({ theme }: AnimatedBackdropProps) {
       {/* Cloudy / Mist drifting shadow bands */}
       {theme.effect === 'clouds' && (
         <>
-          <div className="animate-cloud-drift motion-reduce:animate-none absolute left-[8%] top-14 h-72 w-[62vw] max-w-2xl rounded-full bg-slate-200/[0.04] blur-3xl" />
-          <div className="animate-orb-drift-reverse motion-reduce:animate-none absolute right-[6%] top-1/3 h-64 w-[52vw] max-w-xl rounded-full bg-slate-300/[0.03] blur-3xl" />
+          <div
+            className="sm:animate-cloud-drift motion-reduce:animate-none absolute left-[8%] top-14 h-72 w-[62vw] max-w-2xl rounded-full"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(226,232,240,0.05) 0%, transparent 70%)',
+            }}
+          />
+          <div
+            className="hidden sm:block sm:animate-orb-drift-reverse motion-reduce:animate-none absolute right-[6%] top-1/3 h-64 w-[52vw] max-w-xl rounded-full"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(203,213,225,0.04) 0%, transparent 70%)',
+            }}
+          />
         </>
       )}
     </div>

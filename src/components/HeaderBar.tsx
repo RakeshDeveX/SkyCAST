@@ -85,7 +85,7 @@ export function HeaderBar({
   refreshing,
 }: HeaderBarProps) {
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-400/[0.06] bg-[#040a18]/80 shadow-[0_12px_36px_-18px_rgba(2,6,20,0.85)] backdrop-blur-2xl transition-colors duration-500">
+    <header className="sticky top-0 z-40 border-b border-slate-400/[0.06] bg-[#040a18]/92 shadow-[0_12px_36px_-18px_rgba(2,6,20,0.85)] transition-colors duration-500 sm:bg-[#040a18]/82 sm:backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl flex-col gap-2 px-3.5 py-2.5 sm:gap-3 sm:px-6 sm:py-3.5 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:px-8">
         {/* Brand + Mobile Quick Actions */}
         <div className="flex items-center justify-between gap-3">

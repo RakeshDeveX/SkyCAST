@@ -117,6 +117,18 @@ export function useWeather(): UseWeatherResult {
         const pos = await getBrowserPosition();
         if (controller.signal.aborted) return;
 
+        // If initial fallback/cached city is already near the detected coordinates, skip redundant API calls
+        const currentCity = activeCityRef.current;
+        if (
+          isInitialLoad &&
+          currentCity &&
+          Math.abs(currentCity.latitude - pos.coords.latitude) < 0.05 &&
+          Math.abs(currentCity.longitude - pos.coords.longitude) < 0.05
+        ) {
+          setLocationNotice(null);
+          return;
+        }
+
         const city = await reverseGeocode(
           pos.coords.latitude,
           pos.coords.longitude,
@@ -145,7 +157,10 @@ export function useWeather(): UseWeatherResult {
               `Location access was declined. Showing live weather for ${fallback.name}.`
             );
           }
-          await loadWeatherForCity(fallback);
+          // Only fetch fallback if initial load hasn't already started loading it
+          if (!activeCityRef.current) {
+            await loadWeatherForCity(fallback);
+          }
         } else {
           setLocationNotice(
             isDenied
@@ -162,15 +177,19 @@ export function useWeather(): UseWeatherResult {
     [loadWeatherForCity]
   );
 
-  // Initial load: default to user's current location, falling back cleanly if denied
+  // Initial load: render cached/default city immediately without blocking on mobile GPS timeout
   useEffect(() => {
+    const initialFallback = loadLastCity() ?? DEFAULT_FALLBACK_CITY;
+    setActiveCity(initialFallback);
+    activeCityRef.current = initialFallback;
+    void loadWeatherForCity(initialFallback);
     void resolveUserLocation(true);
 
     return () => {
       weatherAbortRef.current?.abort();
       geoAbortRef.current?.abort();
     };
-  }, [resolveUserLocation]);
+  }, [loadWeatherForCity, resolveUserLocation]);
 
   // Auto-refresh every 10 minutes
   useEffect(() => {
@@ -188,6 +207,8 @@ export function useWeather(): UseWeatherResult {
 
   const selectCity = useCallback(
     (city: CityLocation) => {
+      geoAbortRef.current?.abort();
+      setLocating(false);
       setLocationNotice(null);
       setActiveCity(city);
       void loadWeatherForCity(city);
